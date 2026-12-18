@@ -3,56 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>All work · Workspace</title>
+  <meta name="theme-color" content="#f5f6f8">
+  <title>All work · Northstar Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand">Workspace</div>
-    <nav>
-      <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
-      <a class="nav-link" href="#">Shoots</a>
-      <a class="nav-link" href="#">Post</a>
-      <a class="nav-link" href="#">Deliveries</a>
-
-      <p class="nav-label">Clients</p>
-      <div id="client-links"></div>
-
-      <p class="nav-label">Internal</p>
-      <a class="nav-link" href="#">Admin</a>
-      <a class="nav-link" href="#">Hiring</a>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span>northstar<small>STUDIO WORKSPACE</small></span></a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav class="primary-nav">
+      <a class="nav-link" href="#overview">▦ &nbsp; Overview</a>
+      <a class="nav-link active" href="#work">▤ &nbsp; All work <span class="nav-count" id="nav-total">50</span></a>
+      <a class="nav-link" href="#attention">◉ &nbsp; Needs attention</a>
     </nav>
+    <p class="nav-label client-label">CLIENTS <span>5</span></p>
+    <nav id="client-links" class="client-nav"></nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><strong>Keep work moving</strong><p>Your daily overview brings the important things forward.</p></div>
+      <div class="profile"><span class="avatar">NS</span><span><b>Studio team</b><small>Production workspace</small></span></div>
+    </div>
   </aside>
-
-  <main class="main">
-    <header class="page-head">
-      <p class="eyebrow">Production</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
+  <main class="main" id="overview">
+    <header class="topbar">
+      <button class="mobile-menu" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+      <div class="breadcrumb">Workspace <span>/</span> <b>Overview</b></div>
+      <div class="top-actions"><span id="today-label"></span><button class="theme-toggle" id="theme-toggle">☾ <span id="theme-text">Dark mode</span></button></div>
     </header>
-
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+    <section class="page-heading">
+      <div><p class="eyebrow">YOUR STUDIO, AT A GLANCE</p><h1>Good morning <span>✳</span></h1><p class="heading-sub">Here’s what’s happening across your studio today.</p></div>
+      <div><button class="button quiet" id="reset-filters">↺ Reset view</button> <button class="button quiet" id="export-btn">↓ Export CSV</button></div>
+    </section>
+    <section class="metrics-grid" aria-label="Work summary">
+      <article class="metric-card alert"><div class="metric-top">Overdue <span>↗</span></div><div class="metric-value" id="overdue-count">—</div><p><i class="red"></i>Past due date · needs action</p></article>
+      <article class="metric-card"><div class="metric-top">Blocked <span>Ⅱ</span></div><div class="metric-value" id="blocked-count">—</div><p><i class="amber"></i>Waiting to move forward</p></article>
+      <article class="metric-card"><div class="metric-top">With client <span>◷</span></div><div class="metric-value" id="review-count">—</div><p><i class="blue"></i>Awaiting client feedback</p></article>
+      <article class="metric-card"><div class="metric-top">Due next 7 days <span>▦</span></div><div class="metric-value" id="upcoming-count">—</div><p><i class="green"></i>Upcoming deadlines</p></article>
+    </section>
+    <section id="attention" class="attention-section">
+      <div class="section-heading"><div><p class="eyebrow">YOUR PRIORITIES</p><h2>Needs your attention <span class="pill" id="attention-total">0</span></h2></div><span class="muted">Sorted by urgency</span></div>
+      <div class="attention-grid">
+        <article class="attention-card"><div class="attention-head"><span class="attention-icon red-bg">!</span><div><b>Overdue work</b><small>Deadlines that have passed</small></div><button data-filter="overdue" class="text-link">View all →</button></div><div id="overdue-preview" class="preview-list"></div></article>
+        <article class="attention-card"><div class="attention-head"><span class="attention-icon amber-bg">Ⅱ</span><div><b>Blocked work</b><small>Needs an unblock to progress</small></div><button data-filter="blocked" class="text-link">View all →</button></div><div id="blocked-preview" class="preview-list"></div></article>
+        <article class="attention-card"><div class="attention-head"><span class="attention-icon blue-bg">◷</span><div><b>With the client</b><small>Feedback or approval pending</small></div><button data-filter="client_review" class="text-link">View all →</button></div><div id="review-preview" class="preview-list"></div></article>
+      </div>
+    </section>
+    <section class="work-section" id="work">
+      <div class="section-heading work-heading"><div><p class="eyebrow">THE BIG PICTURE</p><h2>All work <span class="muted" id="work-total">50 items</span></h2></div><div class="view-switch"><button class="view-toggle active" id="show-open">Open work</button><button class="view-toggle" id="show-all">Everything</button></div></div>
+      <div class="toolbar">
+        <label class="search-box">⌕ <input id="search-input" type="search" placeholder="Search jobs, clients or owners…"></label>
+        <select id="client-filter" aria-label="Filter by client"><option value="">All clients</option></select>
+        <select id="status-filter" aria-label="Filter by status"><option value="">All statuses</option><option value="todo">To do</option><option value="in_progress">In progress</option><option value="client_review">Client review</option><option value="blocked">Blocked</option><option value="done">Done</option></select>
+        <select id="priority-filter" aria-label="Filter by priority"><option value="">All priorities</option><option value="urgent">Urgent</option><option value="high">High</option><option value="normal">Normal</option><option value="low">Low</option></select>
+        <span class="result-count" id="result-count"></span>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>JOB</th><th>CLIENT / BRAND</th><th>STATUS</th><th>PRIORITY</th><th>OWNER</th><th>DUE DATE</th></tr></thead><tbody id="rows"></tbody></table>
+        <div id="empty-state" class="empty-state" hidden><span>⌕</span><b>No work found</b><p>Try changing your search or clearing the filters.</p><button class="button quiet" id="clear-empty">Clear filters</button></div>
+      </div>
+      <div class="table-footer"><span id="footer-count"></span><span>Live from studio tracker <i class="live-dot"></i></span></div>
+    </section>
+    <footer>Northstar Studio <span>·</span> Work overview <span>·</span> Built for focus</footer>
   </main>
-
-  <script type="module" src="app.js"></script>
-</body>
-</html>
+</div>
+<script type="module" src="app.js"></script>
+</body></html>
